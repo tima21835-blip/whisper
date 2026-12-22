@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ШЁПОТ — Испытание разума</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #000000;
+    color: #e8e8e8;
+    font-family: 'Courier New', Courier, monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem;
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(255,255,255,0.04) 0%, transparent 45%),
+      radial-gradient(circle at 85% 85%, rgba(255,255,255,0.02) 0%, transparent 45%);
+    transition: filter 0.4s;
+  }
+
+  body.secret {
+    background: #000000;
+    color: #ffffff;
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(255,255,255,0.10) 0%, transparent 50%),
+      radial-gradient(circle at 85% 85%, rgba(255,255,255,0.06) 0%, transparent 50%);
+  }
+  body.secret .ascii-title { text-shadow: 0 0 24px rgba(255,255,255,0.9); }
+  body.secret .riddle-card,
+  body.secret .auth-card,
+  body.secret .world-clock,
+  body.secret .online-panel,
+  body.secret .final-message,
+  body.secret .locked-message {
+    border-color: #fff;
+    box-shadow: 0 0 22px rgba(255,255,255,0.18);
+  }
+  body.secret button { border-color: #fff; box-shadow: 0 0 14px rgba(255,255,255,0.25); }
+  body.secret .yinyang {
+    box-shadow: 0 0 35px rgba(255,255,255,0.8);
+    filter: invert(1);
+  }
+
+  .container { max-width: 900px; width: 100%; }
+
+  header {
+    text-align: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #222;
+    padding-bottom: 2rem;
+    position: relative;
+  }
+
+  .yinyang {
+    width: 70px; height: 70px; border-radius: 50%;
+    margin: 0 auto 1.2rem; position: relative;
+    background: linear-gradient(90deg, #ffffff 50%, #000000 50%);
+    border: 2px solid #ffffff;
+    animation: spin 14s linear infinite;
+    box-shadow: 0 0 20px rgba(255,255,255,0.25);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.4s, filter 0.4s;
+  }
+  .yinyang:hover { transform: scale(1.08); }
+  .yinyang:active { transform: scale(0.95); }
+
+  .yinyang::before {
+    content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 35px; height: 35px; border-radius: 50%; background: #000000;
+  }
+  .yinyang::after {
+    content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 35px; height: 35px; border-radius: 50%; background: #ffffff;
+  }
+  .yinyang .dot-top, .yinyang .dot-bottom {
+    position: absolute; width: 10px; height: 10px; border-radius: 50%;
+    left: 50%; transform: translateX(-50%);
+  }
+  .yinyang .dot-top { top: 12px; background: #ffffff; }
+  .yinyang .dot-bottom { bottom: 12px; background: #000000; }
+
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .ascii-title {
+    display: block; width: 100%; color: #ffffff;
+    font-size: clamp(0.35rem, 1.9vw, 0.95rem);
+    line-height: 1.15; margin: 0 0 1.2rem;
+    white-space: pre; text-align: center; overflow: hidden;
+    font-family: 'Courier New', Courier, monospace;
+    text-shadow: 0 0 10px rgba(255,255,255,0.4);
+    animation: flicker 3s infinite;
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    92% { opacity: 1; } 93% { opacity: 0.55; } 94% { opacity: 1; }
+    96% { opacity: 0.7; } 97% { opacity: 1; }
+  }
+
+  .subtitle { color: #777; font-size: 0.9rem; letter-spacing: 0.25rem; }
+  .progress { margin-top: 1rem; color: #fff; font-size: 0.85rem; letter-spacing: 0.15rem; }
+  .attempts { margin-top: 0.4rem; color: #888; font-size: 0.8rem; letter-spacing: 0.1rem; }
+  .attempts.low { color: #fff; opacity: 0.7; }
+  .attempts.zero { color: #fff; font-weight: bold; }
+
+  .world-clock {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+    padding: 1rem;
+    border: 1px solid #1a1a1a;
+    background: #050505;
+    border-radius: 4px;
+    transition: border-color 0.4s, box-shadow 0.4s;
+  }
+  .clock-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 78px;
+    padding: 0.4rem 0.6rem;
+    border-left: 1px solid #1a1a1a;
+  }
+  .clock-item:first-child { border-left: none; }
+  .clock-country { color: #777; font-size: 0.65rem; letter-spacing: 0.1rem; }
+  .clock-time {
+    color: #fff;
+    font-size: 0.95rem;
+    letter-spacing: 0.08rem;
+    margin-top: 0.2rem;
+    text-shadow: 0 0 6px rgba(255,255,255,0.25);
+  }
+
+  .online-panel {
+    margin-top: 1.2rem;
+    padding: 1rem;
+    border: 1px solid #1a1a1a;
+    background: #050505;
+    border-radius: 4px;
+    text-align: center;
+    transition: border-color 0.4s, box-shadow 0.4s;
+  }
+  .online-title {
+    color: #777;
+    font-size: 0.7rem;
+    letter-spacing: 0.2rem;
+    margin-bottom: 0.5rem;
+  }
+  .online-name {
+    color: #fff;
+    font-size: 1.15rem;
+    letter-spacing: 0.2rem;
+    text-shadow: 0 0 12px rgba(255,255,255,0.45);
+    font-weight: bold;
+    min-height: 1.5rem;
+  }
+
+  /* Панель со стрелками — ИЗНАЧАЛЬНО СКРЫТА */
+  .konami-panel {
+    display: none;
+    margin-top: 1.4rem;
+    padding: 0.8rem;
+    border: 1px solid #1a1a1a;
+    background: #050505;
+    border-radius: 4px;
+    gap: 0.6rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    transition: border-color 0.4s, box-shadow 0.4s;
+  }
+  .konami-panel.show {
+    display: inline-flex;
+  }
+  .konami-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    border-radius: 2px;
+    user-select: none;
+  }
+  .konami-btn:hover {
+    background: #fff;
+    color: #000;
+  }
+
+  .stage-title {
+    text-align: center; color: #fff; letter-spacing: 0.3rem;
+    font-size: 0.95rem; margin: 2.5rem 0 1.5rem; opacity: 0.85;
+  }
+
+  .auth-card {
+    max-width: 460px;
+    margin: 0 auto 2rem;
+    padding: 2rem;
+    border: 1px solid #2a2a2a;
+    background: #0a0a0a;
+    border-radius: 4px;
+    text-align: center;
+    transition: border-color 0.4s, box-shadow 0.4s;
+  }
+  .auth-card h2 {
+    color: #fff; letter-spacing: 0.25rem; font-size: 1rem; margin-bottom: 1rem;
+  }
+  .auth-card p {
+    color: #888; font-size: 0.85rem; line-height: 1.7; margin-bottom: 1.5rem;
+  }
+  .auth-card .input-group { max-width: 100%; }
+
+  .riddle-card {
+    background: #0a0a0a; border: 1px solid #2a2a2a; border-radius: 4px;
+    padding: 2rem; margin-bottom: 2rem; position: relative;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .riddle-card:hover { border-color: #555; }
+
+  .riddle-number {
+    position: absolute; top: -0.7rem; left: 1.5rem; background: #000;
+    padding: 0 0.6rem; color: #fff; font-size: 0.8rem; letter-spacing: 0.2rem;
+  }
+
+  .riddle-text { font-size: 1.05rem; line-height: 1.7; margin-bottom: 1.5rem; color: #cfcfcf; }
+  .input-group { display: flex; gap: 0.5rem; }
+
+  input[type="text"] {
+    flex: 1; background: #000; border: 1px solid #333; color: #fff;
+    padding: 0.75rem 1rem; font-family: inherit; font-size: 0.95rem; outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  input[type="text"]:focus { border-color: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.25); }
+  input[type="text"]::placeholder { color: #444; }
+  input[type="text"]:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  button {
+    background: transparent; border: 1px solid #fff; color: #fff;
+    padding: 0.75rem 1.5rem; font-family: inherit; font-size: 0.9rem;
+    letter-spacing: 0.1rem; cursor: pointer; transition: all 0.3s;
+  }
+  button:hover { background: #fff; color: #000; box-shadow: 0 0 18px rgba(255,255,255,0.45); }
+  button:active { transform: scale(0.97); }
+  button:disabled { opacity: 0.3; cursor: not-allowed; }
+  button:disabled:hover { background: transparent; color: #fff; box-shadow: none; }
+
+  .feedback { margin-top: 1rem; font-size: 0.9rem; min-height: 1.5rem; letter-spacing: 0.05rem; }
+  .feedback.correct { color: #ffffff; font-weight: bold; }
+  .feedback.wrong { color: #ffffff; opacity: 0.55; animation: shake 0.4s; }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  .card-attempts {
+    margin-top: 0.6rem; font-size: 0.75rem; color: #666; letter-spacing: 0.08rem;
+  }
+
+  .riddle-card.solved {
+    border-color: #fff; box-shadow: 0 0 22px rgba(255,255,255,0.12); background: #050505;
+  }
+  .riddle-card.solved .riddle-text { color: #888; }
+  .riddle-card.solved input,
+  .riddle-card.solved .input-group button,
+  .riddle-card.solved .card-attempts { display: none; }
+  .riddle-card.solved .feedback { color: #fff; font-weight: bold; }
+
+  .solved-badge {
+    display: none; color: #fff; font-size: 0.85rem; letter-spacing: 0.2rem; margin-top: 0.5rem;
+  }
+  .riddle-card.solved .solved-badge { display: block; }
+
+  .hint-toggle {
+    background: none; border: none; color: #555; font-size: 0.8rem; cursor: pointer;
+    padding: 0; margin-top: 0.5rem; text-decoration: underline; letter-spacing: 0.05rem;
+  }
+  .hint-toggle:hover { color: #fff; background: none; box-shadow: none; }
+
+  .hint-text {
+    display: none; margin-top: 0.75rem; padding: 0.75rem;
+    background: rgba(255,255,255,0.03); border-left: 2px solid #666;
+    color: #999; font-size: 0.85rem; line-height: 1.6;
+  }
+  .hint-text.show { display: block; }
+
+  .final-message {
+    display: none; text-align: center; margin-top: 2rem; padding: 2rem;
+    border: 1px solid #fff; background: rgba(255,255,255,0.03); animation: fadeIn 1s;
+  }
+  .final-message.show { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .final-message h2 { color: #fff; letter-spacing: 0.35rem; margin-bottom: 1rem; }
+  .final-message p { color: #aaa; line-height: 1.8; }
+
+  .final-name {
+    color: #fff; font-size: 1.6rem; letter-spacing: 0.3rem;
+    margin: 1.2rem 0; text-shadow: 0 0 15px rgba(255,255,255,0.5); font-weight: bold;
+  }
+
+  .ascii-art {
+    display: block; width: 100%; color: #555;
+    font-size: clamp(0.3rem, 1.5vw, 0.7rem);
+    line-height: 1.15; margin: 1rem 0; white-space: pre;
+    text-align: center; overflow: hidden;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  .locked-message {
+    display: none; text-align: center; margin: 2rem 0; padding: 2rem;
+    border: 1px solid #fff; background: rgba(255,255,255,0.03);
+  }
+  .locked-message.show { display: block; }
+  .locked-message h2 { color: #fff; letter-spacing: 0.3rem; margin-bottom: 1rem; }
+  .locked-message p { color: #999; line-height: 1.8; }
+  .locked-message .countdown {
+    color: #fff; font-size: 1.2rem; letter-spacing: 0.15rem; margin-top: 1rem;
+    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+  }
+
+  footer { margin-top: 3rem; color: #333; font-size: 0.75rem; letter-spacing: 0.2rem; text-align: center; }
+
+  .hidden { display: none; }
+
+  .secret-banner {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 2rem 3rem;
+    border: 2px solid #fff;
+    background: rgba(0,0,0,0.95);
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.05rem;
+    letter-spacing: 0.25rem;
+    text-align: center;
+    z-index: 9999;
+    animation: fadeIn 0.5s;
+    box-shadow: 0 0 40px rgba(255,255,255,0.5);
+    max-width: 90vw;
+  }
+  .secret-banner.show { display: block; }
+  .secret-banner .answers-list {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.1rem;
+    line-height: 1.8;
+    color: #ddd;
+    text-transform: none;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="yinyang" id="yinyangLogo">
+      <span class="dot-top"></span>
+      <span class="dot-bottom"></span>
+    </div>
+
+    <div class="ascii-title">╔══════════════════════════════════════════╗
+║                                          ║
+║   ██╗    ██╗██╗  ██╗███████╗██████╗      ║
+║   ██║    ██║██║  ██║██╔════╝██╔══██╗     ║
+║   ██║ █╗ ██║███████║█████╗  ██████╔╝     ║
+║   ██║███╗██║██╔══██║██╔══╝  ██╔══██╗     ║
+║   ╚███╔███╔╝██║  ██║███████╗██║  ██║     ║
+║    ╚══╝╚══╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝     ║
+║                                          ║
+╚══════════════════════════════════════════╝</div>
+
+    <p class="subtitle">ТИШИНА, КОТОРАЯ ГОВОРИТ</p>
+    <p class="progress" id="progress">Решено: 0 / 7</p>
+    <p class="attempts" id="attempts">Попыток осталось: 10</p>
+
+    <div class="world-clock" id="worldClock"></div>
+
+    <div class="online-panel">
+      <div class="online-title">СЕЙЧАС НА САЙТЕ</div>
+      <div class="online-name" id="onlineName">гость</div>
+    </div>
+
+    <!-- Панель стрелок: 4 кнопки, показывается после 3 кликов по лого -->
+    <div class="konami-panel" id="konamiPanel">
+      <button class="konami-btn" onclick="konamiPress('ArrowUp')">↑</button>
+      <button class="konami-btn" onclick="konamiPress('ArrowDown')">↓</button>
+      <button class="konami-btn" onclick="konamiPress('ArrowLeft')">←</button>
+      <button class="konami-btn" onclick="konamiPress('ArrowRight')">→</button>
+    </div>
+  </header>
+
+  <div class="auth-card" id="authCard">
+    <h2>ВХОД В ШЁПОТ</h2>
+    <p>Представься, прежде чем услышать шёпот.<br>Имя нужно только для отображения на сайте.</p>
+    <div class="input-group">
+      <input type="text" id="authName" placeholder="Твоё имя..." autocomplete="off" maxlength="30">
+      <button onclick="login()">ВОЙТИ</button>
+    </div>
+    <div class="feedback" id="auth-feedback"></div>
+  </div>
+
+  <div class="locked-message" id="lockedMessage">
+    <h2>ПОПЫТКИ ИСЧЕРПАНЫ</h2>
+    <p>Шёпот замолчал до завтра.<br>Возвращайся — он снова заговорит.</p>
+    <div class="countdown" id="countdown">До сброса: --:--:--</div>
+  </div>
+
+  <div id="gameArea" class="hidden">
+    <div id="stage1">
+      <div class="stage-title">— ЭТАП I · ЗАГАДКИ —</div>
+      <div id="riddles"></div>
+    </div>
+
+    <div id="stage2" class="hidden">
+      <div class="stage-title">— ЭТАП II · ОТГОЛОСКИ —</div>
+      <div class="riddle-card" id="echo-card">
+        <span class="riddle-number">06</span>
+        <p class="riddle-text">
+          Ты уже слышал эти слова. Вспомни их и впиши по порядку:<br><br>
+          1. Говорит без рта, оживает от ветра.<br>
+          2. Чем больше берёшь — тем больше становится.<br>
+          3. Города без домов, реки без воды.<br>
+          4. Всегда впереди, но не достигнешь.<br>
+          5. Можно разбить, не прикоснувшись.
+        </p>
+        <div style="display:flex; flex-direction:column; gap:0.6rem;">
+          <input type="text" id="echo-0" placeholder="Ответ 1..." autocomplete="off">
+          <input type="text" id="echo-1" placeholder="Ответ 2..." autocomplete="off">
+          <input type="text" id="echo-2" placeholder="Ответ 3..." autocomplete="off">
+          <input type="text" id="echo-3" placeholder="Ответ 4..." autocomplete="off">
+          <input type="text" id="echo-4" placeholder="Ответ 5..." autocomplete="off">
+          <button onclick="checkEchoes()">ПРОВЕРИТЬ ВСЕ</button>
+        </div>
+        <div class="feedback" id="echo-feedback"></div>
+        <div class="card-attempts" id="echo-card-attempts">Попыток осталось: 10</div>
+        <div class="solved-badge">✓ ЭТАП II ПРОЙДЕН</div>
+      </div>
+    </div>
+
+    <div id="stage3" class="hidden">
+      <div class="stage-title">— ЭТАП III · ПОСЛЕДНИЙ ШЁПОТ —</div>
+      <div class="riddle-card" id="final-card">
+        <span class="riddle-number">07</span>
+        <p class="riddle-text">
+          Пять слов сложились в узор. Теперь назови ту, что поёт в тишине,<br>
+          живёт семнадцать лет под землёй и умирает, оставив песню.
+        </p>
+        <div class="input-group">
+          <input type="text" id="final-input" placeholder="Введите ответ..." autocomplete="off">
+          <button onclick="checkFinal()">ПРОВЕРИТЬ</button>
+        </div>
+        <div class="feedback" id="final-feedback"></div>
+        <div class="card-attempts" id="final-card-attempts">Попыток осталось: 10</div>
+        <button class="hint-toggle" onclick="toggleHint('final-hint')">▸ подсказка</button>
+        <div class="hint-text" id="final-hint">Это насекомое. Его имя — то же, что у этой страницы.</div>
+        <div class="solved-badge">✓ ЭТАП III ПРОЙДЕН</div>
+      </div>
+    </div>
+
+    <div class="final-message" id="finalMessage">
+      <div class="ascii-art">╔══════════════════════════════════════════╗
+║                                          ║
+║   ██╗    ██╗██╗  ██╗███████╗██████╗      ║
+║   ██║    ██║██║  ██║██╔════╝██╔══██╗     ║
+║   ██║ █╗ ██║███████║█████╗  ██████╔╝     ║
+║   ██║███╗██║██╔══██║██╔══╝  ██╔══██╗     ║
+║   ╚███╔███╔╝██║  ██║███████╗██║  ██║     ║
+║    ╚══╝╚══╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝     ║
+║                                          ║
+╚══════════════════════════════════════════╝</div>
+      <h2>ШЁПОТ УСЛЫШАН</h2>
+      <div class="final-name" id="finalName">—</div>
+      <p>Этот разум достаточно остёр.<br>Шёпот запомнил это имя.</p>
+    </div>
+  </div>
+
+  <footer>3301 — ТЫ НАШЁЛ НАС</footer>
+</div>
+
+<div class="secret-banner" id="secretBanner">
+  <div>ТЫ НАШЁЛ СЕКРЕТ</div>
+  <div class="answers-list" id="secretAnswers"></div>
+</div>
+
+<script>
+const MAX_ATTEMPTS = 10;
+
+let attemptsLeft = MAX_ATTEMPTS;
+let totalSolved = 0;
+let isLocked = false;
+
+// === ЛОГО: 3 КЛИКА → ПОКАЗАТЬ СТРЕЛКИ ===
+const yinyangLogo = document.getElementById('yinyangLogo');
+const konamiPanel = document.getElementById('konamiPanel');
+let logoClicks = 0;
+let logoTimer = null;
+
+yinyangLogo.addEventListener('click', () => {
+  logoClicks++;
+  clearTimeout(logoTimer);
+  logoTimer = setTimeout(() => { logoClicks = 0; }, 1200);
+
+  if (logoClicks >= 3) {
+    logoClicks = 0;
+    konamiPanel.classList.add('show');
+  }
+});
+
+// === KONAMI CODE ЧЕРЕЗ 4 КНОПКИ ===
+const konamiSequence = [
+  'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
+  'ArrowLeft', 'ArrowLeft', 'ArrowRight', 'ArrowRight'
+];
+let konamiIndex = 0;
+
+function konamiPress(key) {
+  if (key === konamiSequence[konamiIndex]) {
+    konamiIndex++;
+    if (konamiIndex === konamiSequence.length) {
+      konamiIndex = 0;
+      triggerSecret();
+    }
+  } else {
+    konamiIndex = 0;
+    if (key === konamiSequence[0]) {
+      konamiIndex = 1;
+    }
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key.startsWith('Arrow')) {
+    e.preventDefault();
+    konamiPress(e.key);
+  }
+});
+
+// === СЕКРЕТНЫЙ ЭФФЕКТ + ОТВЕТЫ ===
+let secretActive = false;
+
+const secretAnswersList = [
+  '01. эхо',
+  '02. яма',
+  '03. карта',
+  '04. будущее',
+  '05. обещание',
+  '06. эхо, яма, карта, будущее, обещание',
+  '07. цикада / cicada / шёпот / whisper'
+];
+
+function triggerSecret() {
+  secretActive = !secretActive;
+  document.body.classList.toggle('secret', secretActive);
+
+  const banner = document.getElementById('secretBanner');
+  const answersEl = document.getElementById('secretAnswers');
+
+  if (secretActive) {
+    answersEl.innerHTML = secretAnswersList.map(a => `<div>${a}</div>`).join('');
+    banner.classList.add('show');
+    setTimeout(() => banner.classList.remove('show'), 5000);
+  } else {
+    banner.classList.remove('show');
+  }
+}
+
+// === ЧАСЫ ПО СТРАНАМ ===
+const clocks = [
+  { name: 'МОСКВА', tz: 'Europe/Moscow' },
+  { name: 'МИНСК', tz: 'Europe/Minsk' },
+  { name: 'ЛОНДОН', tz: 'Europe/London' },
+  { name: 'НЬЮ-ЙОРК', tz: 'America/New_York' },
+  { name: 'ТОКИО', tz: 'Asia/Tokyo' },
+  { name: 'СИДНЕЙ', tz: 'Australia/Sydney' }
+];
+
+const worldClockEl = document.getElementById('worldClock');
+
+function renderClock() {
+  worldClockEl.innerHTML = '';
+  clocks.forEach(c => {
+    const item = document.createElement('div');
+    item.className = 'clock-item';
+    item.innerHTML = `
+      <span class="clock-country">${c.name}</span>
+      <span class="clock-time" id="clock-${c.name}">--:--:--</span>
+    `;
+    worldClockEl.appendChild(item);
+  });
+}
+
+function updateClocks() {
+  const now = new Date();
+  clocks.forEach(c => {
+    let timeStr;
+    try {
+      timeStr = new Intl.DateTimeFormat('ru-RU', {
+        timeZone: c.tz,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).format(now);
+    } catch (e) {
+      timeStr = '--:--:--';
+    }
+    const el = document.getElementById(`clock-${c.name}`);
+    if (el) el.textContent = timeStr;
+  });
+}
+
+// === ПАНЕЛЬ "СЕЙЧАС НА САЙТЕ" (только память, без localStorage) ===
+let currentPlayerName = 'гость';
+
+function renderOnlineName() {
+  const nameEl = document.getElementById('onlineName');
+  nameEl.textContent = currentPlayerName || 'гость';
+}
+
+// === ОБРАТНЫЙ ОТСЧЁТ ===
+let countdownInterval = null;
+
+function updateCountdown() {
+  const el = document.getElementById('countdown');
+  if (!el) return;
+
+  const now = new Date();
+  const tomorrow = new Date(now);
+  tomorrow.setDate(now.getDate() + 1);
+  tomorrow.setHours(0, 0, 0, 0);
+
+  const diff = tomorrow - now;
+  if (diff <= 0) {
+    el.textContent = 'Шёпот просыпается...';
+    return;
+  }
+
+  const h = Math.floor(diff / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+
+  const pad = n => String(n).padStart(2, '0');
+  el.textContent = `До сброса (по вашему времени): ${pad(h)}:${pad(m)}:${pad(s)}`;
+}
+
+// === ЗАГАДКИ ===
+const riddles = [
+  {
+    number: "01",
+    text: "Я говорю без рта и слышу без ушей. У меня нет тела, но я оживаю от ветра. Что я?",
+    answers: ["эхо", "echo"],
+    hint: "Оно возвращается к тебе, но не является тобой.",
+    solved: false
+  },
+  {
+    number: "02",
+    text: "Чем больше из меня берёшь, тем больше я становлюсь. Что я?",
+    answers: ["яма", "дыра", "hole", "pit"],
+    hint: "Представь, что копаешь землю. Куда девается то, что ты вынимаешь?",
+    solved: false
+  },
+  {
+    number: "03",
+    text: "У меня есть города, но нет домов. Есть леса, но нет деревьев. Есть реки, но нет воды. Что я?",
+    answers: ["карта", "map"],
+    hint: "Ты смотришь на меня, когда ищешь дорогу.",
+    solved: false
+  },
+  {
+    number: "04",
+    text: "Я всегда впереди тебя, но ты никогда меня не достигнешь. Что я?",
+    answers: ["будущее", "future", "завтра", "tomorrow"],
+    hint: "Оно наступает, но не приходит.",
+    solved: false
+  },
+  {
+    number: "05",
+    text: "Что можно разбить, даже не прикоснувшись к этому?",
+    answers: ["обещание", "promise", "слово", "word", "тишина", "silence", "молчание"],
+    hint: "Это не материальный объект. Это то, что дают или хранят.",
+    solved: false
+  }
+];
+
+const riddlesContainer = document.getElementById('riddles');
+const progressEl = document.getElementById('progress');
+const attemptsEl = document.getElementById('attempts');
+const finalMessage = document.getElementById('finalMessage');
+const finalNameEl = document.getElementById('finalName');
+const stage2 = document.getElementById('stage2');
+const stage3 = document.getElementById('stage3');
+const lockedMessage = document.getElementById('lockedMessage');
+const gameArea = document.getElementById('gameArea');
+const authCard = document.getElementById('authCard');
+
+function updateAttempts() {
+  attemptsEl.textContent = `Попыток осталось: ${attemptsLeft}`;
+  attemptsEl.className = 'attempts' + (attemptsLeft === 0 ? ' zero' : attemptsLeft <= 3 ? ' low' : '');
+
+  const echoAtt = document.getElementById('echo-card-attempts');
+  const finalAtt = document.getElementById('final-card-attempts');
+  if (echoAtt) echoAtt.textContent = `Попыток осталось: ${attemptsLeft}`;
+  if (finalAtt) finalAtt.textContent = `Попыток осталось: ${attemptsLeft}`;
+
+  document.querySelectorAll('.card-attempts[data-riddle]').forEach(el => {
+    el.textContent = `Попыток осталось: ${attemptsLeft}`;
+  });
+}
+
+function spendAttempt() {
+  if (isLocked || attemptsLeft <= 0) return false;
+  attemptsLeft--;
+  updateAttempts();
+  if (attemptsLeft <= 0) applyLock();
+  return true;
+}
+
+function applyLock() {
+  isLocked = true;
+  lockedMessage.classList.add('show');
+  gameArea.classList.add('hidden');
+  authCard.classList.add('hidden');
+  updateCountdown();
+  if (!countdownInterval) countdownInterval = setInterval(updateCountdown, 1000);
+}
+
+function renderRiddles() {
+  riddlesContainer.innerHTML = '';
+  riddles.forEach((riddle, index) => {
+    const card = document.createElement('div');
+    card.className = 'riddle-card' + (riddle.solved ? ' solved' : '');
+    card.id = `riddle-${index}`;
+
+    card.innerHTML = `
+      <span class="riddle-number">${riddle.number}</span>
+      <p class="riddle-text">${riddle.text}</p>
+      <div class="input-group">
+        <input type="text" id="input-${index}" placeholder="Введите ответ..." autocomplete="off">
+        <button onclick="checkAnswer(${index})">ПРОВЕРИТЬ</button>
+      </div>
+      <div class="feedback" id="feedback-${index}"></div>
+      <div class="card-attempts" data-riddle="${index}">Попыток осталось: ${attemptsLeft}</div>
+      <button class="hint-toggle" onclick="toggleHint('hint-${index}')">▸ подсказка</button>
+      <div class="hint-text" id="hint-${index}">${riddle.hint}</div>
+      <div class="solved-badge">✓ РЕШЕНО</div>
+    `;
+    riddlesContainer.appendChild(card);
+
+    const input = document.getElementById(`input-${index}`);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkAnswer(index);
+    });
+  });
+}
+
+function login() {
+  const input = document.getElementById('authName');
+  const fb = document.getElementById('auth-feedback');
+  const name = input.value.trim();
+
+  if (!name) {
+    fb.textContent = 'Введите имя.';
+    fb.className = 'feedback wrong';
+    return;
+  }
+
+  currentPlayerName = name;
+  renderOnlineName();
+
+  authCard.classList.add('hidden');
+  gameArea.classList.remove('hidden');
+  gameArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function checkAnswer(index) {
+  if (isLocked) return;
+  const riddle = riddles[index];
+  const input = document.getElementById(`input-${index}`);
+  const feedback = document.getElementById(`feedback-${index}`);
+  const card = document.getElementById(`riddle-${index}`);
+  const value = input.value.trim().toLowerCase();
+
+  if (!value) {
+    feedback.textContent = 'Введите ответ.';
+    feedback.className = 'feedback wrong';
+    return;
+  }
+
+  if (riddle.answers.includes(value)) {
+    riddle.solved = true;
+    card.classList.add('solved');
+    feedback.textContent = '✓ Верно!';
+    feedback.className = 'feedback correct';
+    input.disabled = true;
+    totalSolved++;
+    updateProgress();
+    checkStage1Complete();
+  } else {
+    if (!spendAttempt()) return;
+    feedback.textContent = `✗ Неверно. Осталось попыток: ${attemptsLeft}`;
+    feedback.className = 'feedback wrong';
+    input.value = '';
+    if (!isLocked) input.focus();
+  }
+}
+
+function checkStage1Complete() {
+  if (riddles.every(r => r.solved)) {
+    stage2.classList.remove('hidden');
+    stage2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function checkEchoes() {
+  if (isLocked) return;
+  const correct = ["эхо", "яма", "карта", "будущее", "обещание"];
+  const fb = document.getElementById('echo-feedback');
+  const card = document.getElementById('echo-card');
+  let allOk = true;
+  let empty = false;
+
+  for (let i = 0; i < 5; i++) {
+    const val = document.getElementById(`echo-${i}`).value.trim().toLowerCase();
+    if (!val) { empty = true; allOk = false; break; }
+    if (val !== correct[i]) allOk = false;
+  }
+
+  if (empty) {
+    fb.textContent = 'Заполните все поля.';
+    fb.className = 'feedback wrong';
+    return;
+  }
+
+  if (allOk) {
+    card.classList.add('solved');
+    fb.textContent = '✓ Верно! Отголоски услышаны.';
+    fb.className = 'feedback correct';
+    totalSolved++;
+    updateProgress();
+    stage3.classList.remove('hidden');
+    stage3.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    if (!spendAttempt()) return;
+    fb.textContent = `✗ Порядок или слово неверны. Осталось попыток: ${attemptsLeft}`;
+    fb.className = 'feedback wrong';
+  }
+}
+
+function checkFinal() {
+  if (isLocked) return;
+  const input = document.getElementById('final-input');
+  const fb = document.getElementById('final-feedback');
+  const card = document.getElementById('final-card');
+  const value = input.value.trim().toLowerCase();
+  const answers = ["цикада", "cicada", "шёпот", "шепот", "whisper"];
+
+  if (!value) {
+    fb.textContent = 'Введите ответ.';
+    fb.className = 'feedback wrong';
+    return;
+  }
+
+  if (answers.includes(value)) {
+    card.classList.add('solved');
+    fb.textContent = '✓ Верно! Шёпот услышан.';
+    fb.className = 'feedback correct';
+    input.disabled = true;
+    totalSolved++;
+    updateProgress();
+
+    finalNameEl.textContent = currentPlayerName || 'гость';
+    finalMessage.classList.add('show');
+    finalMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } else {
+    if (!spendAttempt()) return;
+    fb.textContent = `✗ Неверно. Осталось попыток: ${attemptsLeft}`;
+    fb.className = 'feedback wrong';
+    input.value = '';
+    if (!isLocked) input.focus();
+  }
+}
+
+function toggleHint(id) {
+  document.getElementById(id).classList.toggle('show');
+}
+
+function updateProgress() {
+  progressEl.textContent = `Решено: ${totalSolved} / 7`;
+}
+
+// === СТАРТ ===
+renderClock();
+updateClocks();
+setInterval(updateClocks, 1000);
+
+updateAttempts();
+renderRiddles();
+renderOnlineName();
+updateProgress();
+</script>
+</body>
+</html>
