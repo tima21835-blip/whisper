@@ -35,7 +35,9 @@
   body.secret .world-clock,
   body.secret .online-panel,
   body.secret .final-message,
-  body.secret .locked-message {
+  body.secret .locked-message,
+  body.secret .azazel-block,
+  body.secret .admin-box {
     border-color: #fff;
     box-shadow: 0 0 22px rgba(255,255,255,0.18);
   }
@@ -108,90 +110,46 @@
   .attempts.zero { color: #fff; font-weight: bold; }
 
   .world-clock {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.8rem;
-    margin-top: 1.2rem;
-    padding: 1rem;
-    border: 1px solid #1a1a1a;
-    background: #050505;
-    border-radius: 4px;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem;
+    margin-top: 1.2rem; padding: 1rem; border: 1px solid #1a1a1a;
+    background: #050505; border-radius: 4px;
     transition: border-color 0.4s, box-shadow 0.4s;
   }
   .clock-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-width: 78px;
-    padding: 0.4rem 0.6rem;
-    border-left: 1px solid #1a1a1a;
+    display: flex; flex-direction: column; align-items: center;
+    min-width: 78px; padding: 0.4rem 0.6rem; border-left: 1px solid #1a1a1a;
   }
   .clock-item:first-child { border-left: none; }
   .clock-country { color: #777; font-size: 0.65rem; letter-spacing: 0.1rem; }
   .clock-time {
-    color: #fff;
-    font-size: 0.95rem;
-    letter-spacing: 0.08rem;
-    margin-top: 0.2rem;
-    text-shadow: 0 0 6px rgba(255,255,255,0.25);
+    color: #fff; font-size: 0.95rem; letter-spacing: 0.08rem;
+    margin-top: 0.2rem; text-shadow: 0 0 6px rgba(255,255,255,0.25);
   }
 
   .online-panel {
-    margin-top: 1.2rem;
-    padding: 1rem;
-    border: 1px solid #1a1a1a;
-    background: #050505;
-    border-radius: 4px;
-    text-align: center;
+    margin-top: 1.2rem; padding: 1rem; border: 1px solid #1a1a1a;
+    background: #050505; border-radius: 4px; text-align: center;
     transition: border-color 0.4s, box-shadow 0.4s;
   }
-  .online-title {
-    color: #777;
-    font-size: 0.7rem;
-    letter-spacing: 0.2rem;
-    margin-bottom: 0.5rem;
-  }
+  .online-title { color: #777; font-size: 0.7rem; letter-spacing: 0.2rem; margin-bottom: 0.5rem; }
   .online-name {
-    color: #fff;
-    font-size: 1.15rem;
-    letter-spacing: 0.2rem;
-    text-shadow: 0 0 12px rgba(255,255,255,0.45);
-    font-weight: bold;
-    min-height: 1.5rem;
+    color: #fff; font-size: 1.15rem; letter-spacing: 0.2rem;
+    text-shadow: 0 0 12px rgba(255,255,255,0.45); font-weight: bold; min-height: 1.5rem;
   }
 
-  /* Панель со стрелками — ИЗНАЧАЛЬНО СКРЫТА */
   .konami-panel {
-    display: none;
-    margin-top: 1.4rem;
-    padding: 0.8rem;
-    border: 1px solid #1a1a1a;
-    background: #050505;
-    border-radius: 4px;
-    gap: 0.6rem;
-    justify-content: center;
-    flex-wrap: wrap;
+    display: none; margin-top: 1.4rem; padding: 0.8rem;
+    border: 1px solid #1a1a1a; background: #050505; border-radius: 4px;
+    gap: 0.6rem; justify-content: center; flex-wrap: wrap;
     transition: border-color 0.4s, box-shadow 0.4s;
   }
-  .konami-panel.show {
-    display: inline-flex;
-  }
+  .konami-panel.show { display: inline-flex; }
   .konami-btn {
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
-    border-radius: 2px;
-    user-select: none;
+    width: 44px; height: 44px; padding: 0; display: inline-flex;
+    align-items: center; justify-content: center; font-size: 1.1rem;
+    border-radius: 2px; user-select: none;
   }
-  .konami-btn:hover {
-    background: #fff;
-    color: #000;
-  }
+  .konami-btn:hover { background: #fff; color: #000; }
 
   .stage-title {
     text-align: center; color: #fff; letter-spacing: 0.3rem;
@@ -199,21 +157,12 @@
   }
 
   .auth-card {
-    max-width: 460px;
-    margin: 0 auto 2rem;
-    padding: 2rem;
-    border: 1px solid #2a2a2a;
-    background: #0a0a0a;
-    border-radius: 4px;
-    text-align: center;
-    transition: border-color 0.4s, box-shadow 0.4s;
+    max-width: 460px; margin: 0 auto 2rem; padding: 2rem;
+    border: 1px solid #2a2a2a; background: #0a0a0a; border-radius: 4px;
+    text-align: center; transition: border-color 0.4s, box-shadow 0.4s;
   }
-  .auth-card h2 {
-    color: #fff; letter-spacing: 0.25rem; font-size: 1rem; margin-bottom: 1rem;
-  }
-  .auth-card p {
-    color: #888; font-size: 0.85rem; line-height: 1.7; margin-bottom: 1.5rem;
-  }
+  .auth-card h2 { color: #fff; letter-spacing: 0.25rem; font-size: 1rem; margin-bottom: 1rem; }
+  .auth-card p { color: #888; font-size: 0.85rem; line-height: 1.7; margin-bottom: 1.5rem; }
   .auth-card .input-group { max-width: 100%; }
 
   .riddle-card {
@@ -260,9 +209,7 @@
     75% { transform: translateX(5px); }
   }
 
-  .card-attempts {
-    margin-top: 0.6rem; font-size: 0.75rem; color: #666; letter-spacing: 0.08rem;
-  }
+  .card-attempts { margin-top: 0.6rem; font-size: 0.75rem; color: #666; letter-spacing: 0.08rem; }
 
   .riddle-card.solved {
     border-color: #fff; box-shadow: 0 0 22px rgba(255,255,255,0.12); background: #050505;
@@ -310,12 +257,47 @@
     margin: 1.2rem 0; text-shadow: 0 0 15px rgba(255,255,255,0.5); font-weight: bold;
   }
 
+  .azazel-block {
+    margin-top: 2rem; padding: 2rem; border: 1px solid #fff;
+    background: #050505; text-align: center; animation: fadeIn 1.2s;
+  }
+  .azazel-title {
+    color: #fff; letter-spacing: 0.35rem; font-size: 1.15rem;
+    margin-bottom: 1rem; text-shadow: 0 0 10px rgba(255,255,255,0.4);
+  }
+  .azazel-desc {
+    color: #aaa; font-size: 0.9rem; line-height: 1.8;
+    max-width: 620px; margin: 0 auto;
+  }
+  .azazel-desc strong { color: #fff; }
+
+  .azazel-video-wrap {
+    display: flex; justify-content: center; margin: 1.2rem 0 1.5rem;
+  }
+  .azazel-video {
+    width: 180px; height: 180px;
+    image-rendering: pixelated;
+    background: #000; border: 1px solid #333;
+    box-shadow: 0 0 25px rgba(255,255,255,0.25);
+    animation: azazelPulse 2.5s ease-in-out infinite;
+  }
+  @keyframes azazelPulse {
+    0%, 100% { box-shadow: 0 0 25px rgba(255,255,255,0.25); }
+    50% { box-shadow: 0 0 45px rgba(255,255,255,0.55); }
+  }
+
+  .azazel-caption { color: #666; font-size: 0.75rem; letter-spacing: 0.15rem; margin-top: 0.5rem; }
+  .azazel-secret {
+    margin-top: 1.2rem; color: #444; font-size: 0.72rem;
+    letter-spacing: 0.15rem; cursor: pointer;
+  }
+  .azazel-secret:hover { color: #fff; }
+
   .ascii-art {
     display: block; width: 100%; color: #555;
-    font-size: clamp(0.3rem, 1.5vw, 0.7rem);
-    line-height: 1.15; margin: 1rem 0; white-space: pre;
-    text-align: center; overflow: hidden;
-    font-family: 'Courier New', Courier, monospace;
+    font-size: clamp(0.3rem, 1.5vw, 0.7rem); line-height: 1.15;
+    margin: 1rem 0; white-space: pre; text-align: center;
+    overflow: hidden; font-family: 'Courier New', Courier, monospace;
   }
 
   .locked-message {
@@ -326,8 +308,8 @@
   .locked-message h2 { color: #fff; letter-spacing: 0.3rem; margin-bottom: 1rem; }
   .locked-message p { color: #999; line-height: 1.8; }
   .locked-message .countdown {
-    color: #fff; font-size: 1.2rem; letter-spacing: 0.15rem; margin-top: 1rem;
-    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+    color: #fff; font-size: 1.2rem; letter-spacing: 0.15rem;
+    margin-top: 1rem; text-shadow: 0 0 10px rgba(255,255,255,0.3);
   }
 
   footer { margin-top: 3rem; color: #333; font-size: 0.75rem; letter-spacing: 0.2rem; text-align: center; }
@@ -335,33 +317,39 @@
   .hidden { display: none; }
 
   .secret-banner {
-    display: none;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    padding: 2rem 3rem;
-    border: 2px solid #fff;
-    background: rgba(0,0,0,0.95);
-    color: #fff;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 1.05rem;
-    letter-spacing: 0.25rem;
-    text-align: center;
-    z-index: 9999;
-    animation: fadeIn 0.5s;
-    box-shadow: 0 0 40px rgba(255,255,255,0.5);
-    max-width: 90vw;
+    display: none; position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%); padding: 2rem 3rem;
+    border: 2px solid #fff; background: rgba(0,0,0,0.95);
+    color: #fff; font-family: 'Courier New', Courier, monospace;
+    font-size: 1.05rem; letter-spacing: 0.25rem; text-align: center;
+    z-index: 9999; animation: fadeIn 0.5s;
+    box-shadow: 0 0 40px rgba(255,255,255,0.5); max-width: 90vw;
   }
   .secret-banner.show { display: block; }
   .secret-banner .answers-list {
-    margin-top: 1rem;
-    font-size: 0.85rem;
-    letter-spacing: 0.1rem;
-    line-height: 1.8;
-    color: #ddd;
-    text-transform: none;
+    margin-top: 1rem; font-size: 0.85rem; letter-spacing: 0.1rem;
+    line-height: 1.8; color: #ddd; text-transform: none;
   }
+
+  .admin-panel {
+    display: none; position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%; background: rgba(0,0,0,0.92);
+    z-index: 10000; padding: 2rem; overflow-y: auto;
+    align-items: center; justify-content: center;
+  }
+  .admin-panel.show { display: flex; }
+  .admin-box {
+    max-width: 520px; width: 100%; border: 2px solid #fff;
+    background: #0a0a0a; padding: 2rem; text-align: center;
+    box-shadow: 0 0 40px rgba(255,255,255,0.35);
+  }
+  .admin-box h2 { color: #fff; letter-spacing: 0.3rem; margin-bottom: 0.5rem; font-size: 1rem; }
+  .admin-box p.sub { color: #666; font-size: 0.75rem; letter-spacing: 0.15rem; margin-bottom: 1.5rem; }
+  .admin-actions { display: flex; flex-direction: column; gap: 0.6rem; }
+  .admin-actions button { width: 100%; padding: 0.6rem 1rem; font-size: 0.8rem; letter-spacing: 0.12rem; text-align: center; }
+  .admin-close { margin-top: 1.2rem; font-size: 0.75rem; color: #666; cursor: pointer; letter-spacing: 0.15rem; }
+  .admin-close:hover { color: #fff; }
+  .admin-status { margin-top: 1rem; font-size: 0.75rem; color: #888; letter-spacing: 0.1rem; min-height: 1.2rem; }
 </style>
 </head>
 <body>
@@ -394,7 +382,6 @@
       <div class="online-name" id="onlineName">гость</div>
     </div>
 
-    <!-- Панель стрелок: 4 кнопки, показывается после 3 кликов по лого -->
     <div class="konami-panel" id="konamiPanel">
       <button class="konami-btn" onclick="konamiPress('ArrowUp')">↑</button>
       <button class="konami-btn" onclick="konamiPress('ArrowDown')">↓</button>
@@ -485,6 +472,21 @@
       <h2>ШЁПОТ УСЛЫШАН</h2>
       <div class="final-name" id="finalName">—</div>
       <p>Этот разум достаточно остёр.<br>Шёпот запомнил это имя.</p>
+
+      <div class="azazel-block">
+        <div class="azazel-title">АЗАЗЕЛЬ</div>
+
+        <div class="azazel-video-wrap">
+          <canvas id="azazelCanvas" class="azazel-video" width="64" height="64"></canvas>
+        </div>
+
+        <p class="azazel-desc">
+          <strong>Кто он?</strong> В древних текстах (Книга Еноха, Левит) Азазель — падший ангел, научивший людей оружию, украшениям и колдовству. Он связан с ритуалом отпущения грехов: в пустыню отправляли козла, «козла отпущения», на которого возлагались грехи народа. В иудейской и христианской традициях его имя стало символом падшего духа, а в поп-культуре (от «Догмы» до игр и сериалов) — воплощением тихого, но неотвратимого соблазна.
+        </p>
+
+        <div class="azazel-caption">• ПАСХАЛКА: THE BINDING OF ISAAC •</div>
+        <div class="azazel-secret" onclick="this.textContent='«Я — Азазель. Иди за мной вниз.»';">[ нажми, если не боишься ]</div>
+      </div>
     </div>
   </div>
 
@@ -496,14 +498,31 @@
   <div class="answers-list" id="secretAnswers"></div>
 </div>
 
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-box">
+    <h2>ПАНЕЛЬ АДМИНА</h2>
+    <p class="sub">ШЁПОТ / ТОЛЬКО ДЛЯ ТЕБЯ</p>
+    <div class="admin-actions">
+      <button onclick="adminRevealStage2()">ОТКРЫТЬ ЭТАП II</button>
+      <button onclick="adminRevealStage3()">ОТКРЫТЬ ЭТАП III</button>
+      <button onclick="adminSolveAll()">РЕШИТЬ ВСЁ (до финала)</button>
+      <button onclick="adminShowFinal()">ПОКАЗАТЬ ФИНАЛ + АЗАЗЕЛЬ</button>
+      <button onclick="adminReset()">СБРОСИТЬ ИГРУ</button>
+      <button onclick="adminAddAttempts(10)">+10 ПОПЫТОК</button>
+      <button onclick="adminSetAttempts(0)">ОБНУЛИТЬ ПОПЫТКИ</button>
+    </div>
+    <div class="admin-status" id="adminStatus"></div>
+    <div class="admin-close" onclick="toggleAdmin()">[ ЗАКРЫТЬ ]</div>
+  </div>
+</div>
+
 <script>
 const MAX_ATTEMPTS = 10;
-
 let attemptsLeft = MAX_ATTEMPTS;
 let totalSolved = 0;
 let isLocked = false;
 
-// === ЛОГО: 3 КЛИКА → ПОКАЗАТЬ СТРЕЛКИ ===
+// ЛОГО
 const yinyangLogo = document.getElementById('yinyangLogo');
 const konamiPanel = document.getElementById('konamiPanel');
 let logoClicks = 0;
@@ -512,15 +531,16 @@ let logoTimer = null;
 yinyangLogo.addEventListener('click', () => {
   logoClicks++;
   clearTimeout(logoTimer);
-  logoTimer = setTimeout(() => { logoClicks = 0; }, 1200);
-
-  if (logoClicks >= 3) {
+  logoTimer = setTimeout(() => { logoClicks = 0; }, 1500);
+  if (logoClicks === 5) {
     logoClicks = 0;
+    toggleAdmin();
+  } else if (logoClicks === 3) {
     konamiPanel.classList.add('show');
   }
 });
 
-// === KONAMI CODE ЧЕРЕЗ 4 КНОПКИ ===
+// KONAMI
 const konamiSequence = [
   'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
   'ArrowLeft', 'ArrowLeft', 'ArrowRight', 'ArrowRight'
@@ -536,22 +556,20 @@ function konamiPress(key) {
     }
   } else {
     konamiIndex = 0;
-    if (key === konamiSequence[0]) {
-      konamiIndex = 1;
-    }
+    if (key === konamiSequence[0]) konamiIndex = 1;
   }
 }
 
 document.addEventListener('keydown', (e) => {
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea') return;
   if (e.key.startsWith('Arrow')) {
     e.preventDefault();
     konamiPress(e.key);
   }
 });
 
-// === СЕКРЕТНЫЙ ЭФФЕКТ + ОТВЕТЫ ===
 let secretActive = false;
-
 const secretAnswersList = [
   '01. эхо',
   '02. яма',
@@ -565,10 +583,8 @@ const secretAnswersList = [
 function triggerSecret() {
   secretActive = !secretActive;
   document.body.classList.toggle('secret', secretActive);
-
   const banner = document.getElementById('secretBanner');
   const answersEl = document.getElementById('secretAnswers');
-
   if (secretActive) {
     answersEl.innerHTML = secretAnswersList.map(a => `<div>${a}</div>`).join('');
     banner.classList.add('show');
@@ -578,7 +594,6 @@ function triggerSecret() {
   }
 }
 
-// === ЧАСЫ ПО СТРАНАМ ===
 const clocks = [
   { name: 'МОСКВА', tz: 'Europe/Moscow' },
   { name: 'МИНСК', tz: 'Europe/Minsk' },
@@ -587,7 +602,6 @@ const clocks = [
   { name: 'ТОКИО', tz: 'Asia/Tokyo' },
   { name: 'СИДНЕЙ', tz: 'Australia/Sydney' }
 ];
-
 const worldClockEl = document.getElementById('worldClock');
 
 function renderClock() {
@@ -623,41 +637,29 @@ function updateClocks() {
   });
 }
 
-// === ПАНЕЛЬ "СЕЙЧАС НА САЙТЕ" (только память, без localStorage) ===
 let currentPlayerName = 'гость';
-
 function renderOnlineName() {
   const nameEl = document.getElementById('onlineName');
   nameEl.textContent = currentPlayerName || 'гость';
 }
 
-// === ОБРАТНЫЙ ОТСЧЁТ ===
 let countdownInterval = null;
-
 function updateCountdown() {
   const el = document.getElementById('countdown');
   if (!el) return;
-
   const now = new Date();
   const tomorrow = new Date(now);
   tomorrow.setDate(now.getDate() + 1);
   tomorrow.setHours(0, 0, 0, 0);
-
   const diff = tomorrow - now;
-  if (diff <= 0) {
-    el.textContent = 'Шёпот просыпается...';
-    return;
-  }
-
+  if (diff <= 0) { el.textContent = 'Шёпот просыпается...'; return; }
   const h = Math.floor(diff / 3600000);
   const m = Math.floor((diff % 3600000) / 60000);
   const s = Math.floor((diff % 60000) / 1000);
-
   const pad = n => String(n).padStart(2, '0');
   el.textContent = `До сброса (по вашему времени): ${pad(h)}:${pad(m)}:${pad(s)}`;
 }
 
-// === ЗАГАДКИ ===
 const riddles = [
   {
     number: "01",
@@ -710,12 +712,10 @@ const authCard = document.getElementById('authCard');
 function updateAttempts() {
   attemptsEl.textContent = `Попыток осталось: ${attemptsLeft}`;
   attemptsEl.className = 'attempts' + (attemptsLeft === 0 ? ' zero' : attemptsLeft <= 3 ? ' low' : '');
-
   const echoAtt = document.getElementById('echo-card-attempts');
   const finalAtt = document.getElementById('final-card-attempts');
   if (echoAtt) echoAtt.textContent = `Попыток осталось: ${attemptsLeft}`;
   if (finalAtt) finalAtt.textContent = `Попыток осталось: ${attemptsLeft}`;
-
   document.querySelectorAll('.card-attempts[data-riddle]').forEach(el => {
     el.textContent = `Попыток осталось: ${attemptsLeft}`;
   });
@@ -744,7 +744,6 @@ function renderRiddles() {
     const card = document.createElement('div');
     card.className = 'riddle-card' + (riddle.solved ? ' solved' : '');
     card.id = `riddle-${index}`;
-
     card.innerHTML = `
       <span class="riddle-number">${riddle.number}</span>
       <p class="riddle-text">${riddle.text}</p>
@@ -759,7 +758,6 @@ function renderRiddles() {
       <div class="solved-badge">✓ РЕШЕНО</div>
     `;
     riddlesContainer.appendChild(card);
-
     const input = document.getElementById(`input-${index}`);
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') checkAnswer(index);
@@ -771,16 +769,13 @@ function login() {
   const input = document.getElementById('authName');
   const fb = document.getElementById('auth-feedback');
   const name = input.value.trim();
-
   if (!name) {
     fb.textContent = 'Введите имя.';
     fb.className = 'feedback wrong';
     return;
   }
-
   currentPlayerName = name;
   renderOnlineName();
-
   authCard.classList.add('hidden');
   gameArea.classList.remove('hidden');
   gameArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -793,13 +788,11 @@ function checkAnswer(index) {
   const feedback = document.getElementById(`feedback-${index}`);
   const card = document.getElementById(`riddle-${index}`);
   const value = input.value.trim().toLowerCase();
-
   if (!value) {
     feedback.textContent = 'Введите ответ.';
     feedback.className = 'feedback wrong';
     return;
   }
-
   if (riddle.answers.includes(value)) {
     riddle.solved = true;
     card.classList.add('solved');
@@ -832,19 +825,16 @@ function checkEchoes() {
   const card = document.getElementById('echo-card');
   let allOk = true;
   let empty = false;
-
   for (let i = 0; i < 5; i++) {
     const val = document.getElementById(`echo-${i}`).value.trim().toLowerCase();
     if (!val) { empty = true; allOk = false; break; }
     if (val !== correct[i]) allOk = false;
   }
-
   if (empty) {
     fb.textContent = 'Заполните все поля.';
     fb.className = 'feedback wrong';
     return;
   }
-
   if (allOk) {
     card.classList.add('solved');
     fb.textContent = '✓ Верно! Отголоски услышаны.';
@@ -867,13 +857,11 @@ function checkFinal() {
   const card = document.getElementById('final-card');
   const value = input.value.trim().toLowerCase();
   const answers = ["цикада", "cicada", "шёпот", "шепот", "whisper"];
-
   if (!value) {
     fb.textContent = 'Введите ответ.';
     fb.className = 'feedback wrong';
     return;
   }
-
   if (answers.includes(value)) {
     card.classList.add('solved');
     fb.textContent = '✓ Верно! Шёпот услышан.';
@@ -881,7 +869,6 @@ function checkFinal() {
     input.disabled = true;
     totalSolved++;
     updateProgress();
-
     finalNameEl.textContent = currentPlayerName || 'гость';
     finalMessage.classList.add('show');
     finalMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -902,6 +889,164 @@ function updateProgress() {
   progressEl.textContent = `Решено: ${totalSolved} / 7`;
 }
 
+function toggleAdmin() {
+  const panel = document.getElementById('adminPanel');
+  panel.classList.toggle('show');
+  const status = document.getElementById('adminStatus');
+  status.textContent = `Решено: ${totalSolved}/7 · Попыток: ${attemptsLeft}`;
+}
+
+function adminRevealStage2() {
+  authCard.classList.add('hidden');
+  gameArea.classList.remove('hidden');
+  stage2.classList.remove('hidden');
+  document.getElementById('adminStatus').textContent = 'Этап II открыт';
+}
+
+function adminRevealStage3() {
+  authCard.classList.add('hidden');
+  gameArea.classList.remove('hidden');
+  stage2.classList.remove('hidden');
+  stage3.classList.remove('hidden');
+  document.getElementById('adminStatus').textContent = 'Этап III открыт';
+}
+
+function adminSolveAll() {
+  authCard.classList.add('hidden');
+  gameArea.classList.remove('hidden');
+  riddles.forEach((r, i) => {
+    r.solved = true;
+    const card = document.getElementById(`riddle-${i}`);
+    if (card) {
+      card.classList.add('solved');
+      const fb = document.getElementById(`feedback-${i}`);
+      if (fb) { fb.textContent = '✓ Верно!'; fb.className = 'feedback correct'; }
+      const inp = document.getElementById(`input-${i}`);
+      if (inp) inp.disabled = true;
+    }
+  });
+  stage2.classList.remove('hidden');
+  const echoCard = document.getElementById('echo-card');
+  if (echoCard) echoCard.classList.add('solved');
+  stage3.classList.remove('hidden');
+  const finalCard = document.getElementById('final-card');
+  if (finalCard) finalCard.classList.add('solved');
+  totalSolved = 7;
+  updateProgress();
+  document.getElementById('adminStatus').textContent = 'Все загадки решены';
+}
+
+function adminShowFinal() {
+  authCard.classList.add('hidden');
+  gameArea.classList.remove('hidden');
+  stage2.classList.remove('hidden');
+  stage3.classList.remove('hidden');
+  finalMessage.classList.add('show');
+  finalMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  document.getElementById('adminStatus').textContent = 'Финал открыт';
+}
+
+function adminReset() {
+  attemptsLeft = MAX_ATTEMPTS;
+  totalSolved = 0;
+  isLocked = false;
+  riddles.forEach(r => r.solved = false);
+  stage2.classList.add('hidden');
+  stage3.classList.add('hidden');
+  finalMessage.classList.remove('show');
+  lockedMessage.classList.remove('show');
+  gameArea.classList.add('hidden');
+  authCard.classList.remove('hidden');
+  renderRiddles();
+  updateAttempts();
+  updateProgress();
+  document.getElementById('adminStatus').textContent = 'Игра сброшена';
+}
+
+function adminAddAttempts(n) {
+  attemptsLeft += n;
+  isLocked = false;
+  lockedMessage.classList.remove('show');
+  updateAttempts();
+  document.getElementById('adminStatus').textContent = `Попыток: ${attemptsLeft}`;
+}
+
+function adminSetAttempts(n) {
+  attemptsLeft = n;
+  updateAttempts();
+  if (attemptsLeft <= 0) applyLock();
+  document.getElementById('adminStatus').textContent = `Попыток: ${attemptsLeft}`;
+}
+
+// === АЗАЗЕЛЬ (TBOI) — КРУПНЫЙ ПИКСЕЛЬНЫЙ СПРАЙТ ===
+const azazelCanvas = document.getElementById('azazelCanvas');
+const azazelCtx = azazelCanvas ? azazelCanvas.getContext('2d') : null;
+
+// 24x24 спрайт: '#' — белый, '+' — серый, '.' — чёрный
+const azazelSprite = [
+  "......##........##......",
+  ".....####......####.....",
+  "....##..##....##..##....",
+  "....##...######...##....",
+  ".....###.######.###.....",
+  ".......##########.......",
+  "......##.######.##......",
+  "......##.######.##......",
+  ".......##.####.##.......",
+  "........########........",
+  ".......##########.......",
+  "......##..####..##......",
+  "......##..####..##......",
+  "......##..####..##......",
+  ".......##.####.##.......",
+  ".......##.####.##.......",
+  "........########........",
+  "........##.##.##........",
+  "........##.##.##........",
+  "........##.##.##........",
+  "........##....##........",
+  ".......####..####.......",
+  "......##........##......",
+  "......##........##......"
+];
+
+let azazelBob = 0;
+let azazelDir = 1;
+let azazelAnimId = null;
+
+function drawAzazel() {
+  if (!azazelCtx) return;
+  const size = 2; // 24 * 2 = 48 (вписывается в 64x64)
+  azazelCtx.fillStyle = '#000';
+  azazelCtx.fillRect(0, 0, azazelCanvas.width, azazelCanvas.height);
+
+  const offsetY = azazelBob;
+  const offsetX = (azazelCanvas.width - azazelSprite[0].length * size) / 2;
+
+  for (let y = 0; y < azazelSprite.length; y++) {
+    const row = azazelSprite[y];
+    for (let x = 0; x < row.length; x++) {
+      const ch = row[x];
+      if (ch === '#') azazelCtx.fillStyle = '#ffffff';
+      else if (ch === '+') azazelCtx.fillStyle = '#888888';
+      else continue;
+      azazelCtx.fillRect(offsetX + x * size, (y + offsetY) * size, size, size);
+    }
+  }
+
+  azazelBob += azazelDir * 0.12;
+  if (azazelBob >= 0.5) azazelDir = -1;
+  if (azazelBob <= 0) azazelDir = 1;
+
+  azazelAnimId = requestAnimationFrame(drawAzazel);
+}
+
+function startAzazelAnimation() {
+  if (!azazelCanvas) return;
+  if (azazelAnimId) cancelAnimationFrame(azazelAnimId);
+  drawAzazel();
+}
+
 // === СТАРТ ===
 renderClock();
 updateClocks();
@@ -911,6 +1056,11 @@ updateAttempts();
 renderRiddles();
 renderOnlineName();
 updateProgress();
+startAzazelAnimation();
+
+if (location.search.includes('admin=1')) {
+  toggleAdmin();
+}
 </script>
 </body>
 </html>
